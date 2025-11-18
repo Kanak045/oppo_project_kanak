@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="knockout-3.5.1.js"></script>
+    <script src="jquery.tmpl.min.js"></script>
+    <!-- <script>
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                alert(accountViewModel.id+""+accountViewModel.balance())
+            })
+            $("#btnDeposit").click(function(){
+                accountViewModel.balance(accountViewModel.balance()+Number($("#txtAmount").val()));
+            })
+            $("#btnAdd").click(function(){
+                var acc = new Accounts($("#newId").val(),$("#newName").val(),$("#newbal").val())
+                accountViewModel.Accounts.push(acc)
+                alert(accountViewModel.Account.length)
+
+            })
+            $("#ddlAccounts").change(function(){
+            var sel = document.getElementById("ddlAccounts").selectedIndex;
+            accountViewModel.selectedIndex(sel);
+            })
+        })
+    </script> -->
+</head>
+<body>
+       <input type="range" name="txtNumber" value ="" min ="1" max="100" data-bind="value:Number">
+       <!-- First Name: <input type="text" name ="txtFirstName" data-bind ="value:FirstName"/><br/>
+       Last Name: <input type="text" name ="txtLastName" data-bind="value:LastName"/><br/>
+    
+       <p>
+           Hey, <span style="color:blue" data-bind="text:FullName"/>
+       </p>
+       <script>
+
+       /*  VEIW MODEL      */
+       var myNameViewModel = function(fName, lName){
+           this.FirstName = ko.observable(fName);
+           this.LastName = ko.observable(lName);
+           this.FullName = ko.computed(function(){
+               return this.FirstName() + " " + this.LastName()
+           }, this)
+       }
+
+       ko.applyBindings(new myNameViewModel("singh", "Sorout"))
+
+   </script> -->
+   <!-- ACCOUNT ID'S <select id ="ddlAccounts" data-bind="options:Account,optionsText:'name',optionsValue:'id'"></select>
+   <h2> Account details</h2>
+   <h3>selected accounts</h3>
+   
+   id: <span data-bind ="text:Account()[selectedAccountIndex()].id "></span><br>
+   name: <span data-bind ="text:Account()[selectedAccountIndex()].name " ></span><br>
+   balance: <span data-bind ="text:Account()[selectedAccountIndex()].balance " ></span><br>
+   <!-- <input type="button" id ="btn" value="showDetails"> -->
+   <!-- Amount:<input type="text"id ="txtAmount" >
+   <input type="button"  id="btnDeposit"value="Deposit">
+   <hr>New Balance : <input type="text" data-bind ="value:balance "><br>
+   <hr>
+   new id:<input type ="text" id="newId"><br>
+   new name:<input type ="text" id="newName"><br>
+   new balance:<input type ="text" id="newbal"><br>
+   <input type="button" value="addAccount" id ="btnAdd">
+
+   
+   <script>
+    function Account(id,name,balance){
+        this.id = id;
+        this.name=name;
+        this.balance= balance; -->
+    <!-- }
+    // view model
+    // function accountViewModel(acc){
+    //     this.id = acc.id;
+    //     this.name=acc.name;
+    //     this.balance= ko.observable(acc.balance); // making it observable
+    // }
+    var acc =new Account(1,"b",10000);
+    var AccView= new accountViewModel(acc); 
+    ko.applyBindings(AccView); 
+   </script> -->
+
+
+<!-- obersvable array -->
+<!-- <script>
+     // view model
+     function accountViewModel(acc){
+        this.id = acc.id;
+        this.name=acc.name;
+        this.balance= ko.observable(acc.balance); // making it observable
+        var a1 = new Account(1,"A",1000);
+        var a2 = new Account(2,"B",2000);
+        var a3 = new Account(3,"C",3000);
+        this.Account= ko.observableArray  ([a1,a2,a3])
+        this.selectedIndex=ko.observable(0  )
+    } -->
+<!-- </script> --> -->
+<script>
+    var myviewmodel=function()
+    {this.Number= ko.observable(1);
+    this.IsEvenNumber=ko.computed(function(){
+    return this.Number()%2==0;
+    },this)
+}
+ko.applyBindings(myviewmodel); 
+</script>
+
+
+</body>
+</html>
